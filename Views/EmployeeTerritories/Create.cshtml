@@ -1,0 +1,48 @@
+@model NorthwindIntegral.Models.EmployeeTerritory
+@{
+    ViewData["Title"] = "Asignar Territorio a Empleado";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-bold text-danger mb-0"><i class="bi bi-plus-circle me-2"></i>Asignar Territorio</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="EmployeeId" class="form-label fw-semibold">Empleado <span class="text-danger">*</span></label>
+                        <select asp-for="EmployeeId" class="form-select" asp-items="ViewBag.EmployeeId" required>
+                            <option value="">-- Seleccionar Empleado --</option>
+                        </select>
+                        <span asp-validation-for="EmployeeId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="TerritoryId" class="form-label fw-semibold">Territorio <span class="text-danger">*</span></label>
+                        <select asp-for="TerritoryId" class="form-select" asp-items="ViewBag.TerritoryId" required>
+                            <option value="">-- Seleccionar Territorio --</option>
+                        </select>
+                        <span asp-validation-for="TerritoryId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between pt-3 border-top">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Volver al listado
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-save me-1"></i>Guardar Asignación
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

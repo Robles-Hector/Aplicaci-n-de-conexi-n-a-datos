@@ -1,0 +1,87 @@
+@model NorthwindIntegral.Models.Employee
+@{
+    ViewData["Title"] = "Crear Empleado";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-bold text-success mb-0"><i class="bi bi-person-plus me-2"></i>Nuevo Empleado</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3" role="alert"></div>
+
+                    <div class="row g-3">
+                        <div class="col-md-2">
+                            <label asp-for="TitleOfCourtesy" class="form-label fw-semibold">Trato</label>
+                            <input asp-for="TitleOfCourtesy" class="form-control" placeholder="Sr./Sra." maxlength="25" />
+                        </div>
+                        <div class="col-md-5">
+                            <label asp-for="FirstName" class="form-label fw-semibold">Nombre <span class="text-danger">*</span></label>
+                            <input asp-for="FirstName" class="form-control" maxlength="10" required />
+                            <span asp-validation-for="FirstName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-5">
+                            <label asp-for="LastName" class="form-label fw-semibold">Apellido <span class="text-danger">*</span></label>
+                            <input asp-for="LastName" class="form-control" maxlength="20" required />
+                            <span asp-validation-for="LastName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Title" class="form-label fw-semibold">Cargo</label>
+                            <input asp-for="Title" class="form-control" maxlength="30" placeholder="Ej: Representante de Ventas" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ReportsTo" class="form-label fw-semibold">Reporta a (Supervisor)</label>
+                            <select asp-for="ReportsTo" class="form-select" asp-items="ViewBag.ReportsTo">
+                                <option value="">-- Sin supervisor / Director --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="BirthDate" class="form-label fw-semibold">Fecha de Nacimiento</label>
+                            <input asp-for="BirthDate" type="date" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="HireDate" class="form-label fw-semibold">Fecha de Contratación</label>
+                            <input asp-for="HireDate" type="date" class="form-control" />
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Address" class="form-label fw-semibold">Dirección</label>
+                            <input asp-for="Address" class="form-control" maxlength="60" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="City" class="form-label fw-semibold">Ciudad</label>
+                            <input asp-for="City" class="form-control" maxlength="15" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Country" class="form-label fw-semibold">País</label>
+                            <input asp-for="Country" class="form-control" maxlength="15" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="HomePhone" class="form-label fw-semibold">Teléfono</label>
+                            <input asp-for="HomePhone" class="form-control" maxlength="24" />
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Notes" class="form-label fw-semibold">Notas / Perfil</label>
+                            <textarea asp-for="Notes" class="form-control" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between pt-4 mt-3 border-top">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Volver al listado
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-save me-1"></i>Guardar Empleado
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

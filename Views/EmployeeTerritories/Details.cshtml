@@ -1,0 +1,46 @@
+@model NorthwindIntegral.Models.EmployeeTerritory
+@{
+    ViewData["Title"] = "Detalles de Asignación";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold text-info mb-0"><i class="bi bi-geo-alt me-2"></i>Asignación de Territorio</h5>
+                <span class="badge bg-danger">Relación M:N</span>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5 text-muted">ID Empleado:</dt>
+                    <dd class="col-sm-7 fw-bold">@Model.EmployeeId</dd>
+
+                    <dt class="col-sm-5 text-muted">Empleado:</dt>
+                    <dd class="col-sm-7 text-primary fw-semibold">
+                        @(Model.Employee != null ? $"{Model.Employee.FirstName} {Model.Employee.LastName}" : "-")
+                    </dd>
+
+                    <dt class="col-sm-5 text-muted">Cargo:</dt>
+                    <dd class="col-sm-7">@(Model.Employee?.Title ?? "-")</dd>
+
+                    <dt class="col-sm-5 text-muted">Código Territorio:</dt>
+                    <dd class="col-sm-7 font-monospace">@Model.TerritoryId</dd>
+
+                    <dt class="col-sm-5 text-muted">Descripción:</dt>
+                    <dd class="col-sm-7 fw-semibold">@(Model.Territory?.TerritoryDescription ?? "-")</dd>
+
+                    <dt class="col-sm-5 text-muted">Región:</dt>
+                    <dd class="col-sm-7">@(Model.Territory?.Region?.RegionDescription ?? "-")</dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between py-3">
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Volver
+                </a>
+                <a asp-action="Delete" asp-route-employeeId="@Model.EmployeeId" asp-route-territoryId="@Model.TerritoryId" class="btn btn-outline-danger">
+                    <i class="bi bi-trash me-1"></i>Eliminar
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

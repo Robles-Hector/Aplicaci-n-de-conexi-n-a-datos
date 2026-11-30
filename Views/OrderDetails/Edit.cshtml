@@ -1,0 +1,65 @@
+@model NorthwindIntegral.Models.OrderDetail
+@{
+    ViewData["Title"] = "Editar Detalle de Orden";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-bold text-primary mb-0"><i class="bi bi-pencil me-2"></i>Editar Detalle (Orden #@Model.OrderId)</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3" role="alert"></div>
+                    <input type="hidden" asp-for="OrderId" />
+                    <input type="hidden" asp-for="ProductId" />
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold text-muted">Orden</label>
+                        <input type="text" class="form-control-plaintext fw-bold ps-2" value="Orden #@Model.OrderId" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold text-muted">Producto</label>
+                        <input type="text" class="form-control-plaintext fw-bold ps-2" value="@(Model.Product?.ProductName ?? Model.ProductId.ToString())" readonly />
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label asp-for="UnitPrice" class="form-label fw-semibold">Precio Unit. <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input asp-for="UnitPrice" type="number" step="0.01" class="form-control" required />
+                            </div>
+                            <span asp-validation-for="UnitPrice" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Quantity" class="form-label fw-semibold">Cantidad <span class="text-danger">*</span></label>
+                            <input asp-for="Quantity" type="number" min="1" class="form-control" required />
+                            <span asp-validation-for="Quantity" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Discount" class="form-label fw-semibold">Descuento</label>
+                            <input asp-for="Discount" type="number" step="0.01" min="0" max="1" class="form-control" />
+                            <span asp-validation-for="Discount" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between pt-4 mt-3 border-top">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Volver al listado
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-arrow-repeat me-1"></i>Actualizar Detalle
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

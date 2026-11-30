@@ -1,0 +1,42 @@
+@model NorthwindIntegral.Models.Territory
+@{
+    ViewData["Title"] = "Detalles de Territorio";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold text-info mb-0"><i class="bi bi-pin-map me-2"></i>Detalles del Territorio</h5>
+                <span class="badge bg-secondary font-monospace">@Model.TerritoryId</span>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5 text-muted">Código:</dt>
+                    <dd class="col-sm-7 fw-bold font-monospace">@Model.TerritoryId</dd>
+
+                    <dt class="col-sm-5 text-muted">Descripción:</dt>
+                    <dd class="col-sm-7 fs-5 fw-bold text-dark">@Model.TerritoryDescription</dd>
+
+                    <dt class="col-sm-5 text-muted">Región:</dt>
+                    <dd class="col-sm-7">
+                        <span class="badge bg-success-subtle text-success border fs-6">@(Model.Region?.RegionDescription ?? Model.RegionId.ToString())</span>
+                    </dd>
+
+                    <dt class="col-sm-5 text-muted">Fuerza de Ventas:</dt>
+                    <dd class="col-sm-7">
+                        <span class="badge bg-primary">@(Model.EmployeeTerritories?.Count ?? 0) empleados asignados</span>
+                    </dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between py-3">
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Volver
+                </a>
+                <a asp-action="Edit" asp-route-id="@Model.TerritoryId" class="btn btn-primary">
+                    <i class="bi bi-pencil me-1"></i>Editar
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

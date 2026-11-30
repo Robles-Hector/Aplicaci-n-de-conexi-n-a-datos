@@ -1,0 +1,43 @@
+@model NorthwindIntegral.Models.Category
+@{
+    ViewData["Title"] = "Eliminar Categoría";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0 border-top border-danger border-4">
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-bold text-danger mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Confirmar Eliminación</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">¿Está seguro de que desea eliminar la siguiente categoría?</p>
+                <div class="bg-light p-3 rounded mb-3">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-muted">ID:</dt>
+                        <dd class="col-sm-8 fw-bold">@Model.CategoryId</dd>
+
+                        <dt class="col-sm-4 text-muted">Nombre:</dt>
+                        <dd class="col-sm-8 fw-bold">@Model.CategoryName</dd>
+
+                        <dt class="col-sm-4 text-muted">Descripción:</dt>
+                        <dd class="col-sm-8 text-secondary">@Model.Description</dd>
+                    </dl>
+                </div>
+                <div class="alert alert-warning small mb-0">
+                    <i class="bi bi-info-circle me-1"></i> Si esta categoría tiene productos asociados en el catálogo, la base de datos impedirá su eliminación para mantener la integridad referencial.
+                </div>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between py-3">
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Cancelar
+                </a>
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="CategoryId" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Confirmar Eliminación
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

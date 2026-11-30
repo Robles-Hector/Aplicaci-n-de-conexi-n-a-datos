@@ -1,0 +1,72 @@
+@model IEnumerable<NorthwindIntegral.Models.Customer>
+@{
+    ViewData["Title"] = "Gestión de Clientes";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <div>
+            <h4 class="card-title fw-bold text-primary mb-0"><i class="bi bi-people me-2"></i>Clientes</h4>
+            <small class="text-muted">Registro y administración de clientes comerciales</small>
+        </div>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-person-plus me-1"></i>Nuevo Cliente
+        </a>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-3" style="width: 100px;">Código</th>
+                        <th>Compañía</th>
+                        <th>Contacto</th>
+                        <th>Ciudad / País</th>
+                        <th>Teléfono</th>
+                        <th class="text-end pe-3" style="width: 180px;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-3"><span class="badge bg-secondary font-monospace">@item.CustomerId</span></td>
+                                <td class="fw-semibold text-dark">@item.CompanyName</td>
+                                <td>
+                                    <div>@item.ContactName</div>
+                                    <small class="text-muted">@item.ContactTitle</small>
+                                </td>
+                                <td>@(item.City ?? "-"), @(item.Country ?? "-")</td>
+                                <td>@(item.Phone ?? "-")</td>
+                                <td class="text-end pe-3">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a asp-action="Details" asp-route-id="@item.CustomerId" class="btn btn-outline-info" title="Detalles">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@item.CustomerId" class="btn btn-outline-primary" title="Editar">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.CustomerId" class="btn btn-outline-danger" title="Eliminar">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">No se encontraron registros.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer bg-white py-2">
+        <partial name="_Pagination" />
+    </div>
+</div>

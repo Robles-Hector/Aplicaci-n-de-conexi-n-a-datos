@@ -1,0 +1,80 @@
+@model NorthwindIntegral.Models.Supplier
+@{
+    ViewData["Title"] = "Crear Proveedor";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-bold text-info mb-0"><i class="bi bi-plus-circle me-2"></i>Nuevo Proveedor</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3" role="alert"></div>
+
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label asp-for="CompanyName" class="form-label fw-semibold">Nombre de Compañía <span class="text-danger">*</span></label>
+                            <input asp-for="CompanyName" class="form-control" maxlength="40" required />
+                            <span asp-validation-for="CompanyName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ContactName" class="form-label fw-semibold">Nombre del Contacto</label>
+                            <input asp-for="ContactName" class="form-control" maxlength="30" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ContactTitle" class="form-label fw-semibold">Título del Contacto</label>
+                            <input asp-for="ContactTitle" class="form-control" maxlength="30" />
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Address" class="form-label fw-semibold">Dirección</label>
+                            <input asp-for="Address" class="form-control" maxlength="60" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="City" class="form-label fw-semibold">Ciudad</label>
+                            <input asp-for="City" class="form-control" maxlength="15" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Region" class="form-label fw-semibold">Región</label>
+                            <input asp-for="Region" class="form-control" maxlength="15" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="PostalCode" class="form-label fw-semibold">Código Postal</label>
+                            <input asp-for="PostalCode" class="form-control" maxlength="10" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Country" class="form-label fw-semibold">País</label>
+                            <input asp-for="Country" class="form-control" maxlength="15" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Phone" class="form-label fw-semibold">Teléfono</label>
+                            <input asp-for="Phone" class="form-control" maxlength="24" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Fax" class="form-label fw-semibold">Fax</label>
+                            <input asp-for="Fax" class="form-control" maxlength="24" />
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Homepage" class="form-label fw-semibold">Página Web</label>
+                            <input asp-for="Homepage" class="form-control" placeholder="https://" />
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between pt-4 mt-3 border-top">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Volver al listado
+                        </a>
+                        <button type="submit" class="btn btn-info text-white">
+                            <i class="bi bi-save me-1"></i>Guardar Proveedor
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

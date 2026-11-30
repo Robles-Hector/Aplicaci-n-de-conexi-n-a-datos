@@ -1,0 +1,93 @@
+@model NorthwindIntegral.Models.Order
+@{
+    ViewData["Title"] = "Crear Orden";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-bold text-danger mb-0"><i class="bi bi-plus-circle me-2"></i>Nueva Orden</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3" role="alert"></div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="CustomerId" class="form-label fw-semibold">Cliente <span class="text-danger">*</span></label>
+                            <select asp-for="CustomerId" class="form-select" asp-items="ViewBag.CustomerId" required>
+                                <option value="">-- Seleccionar Cliente --</option>
+                            </select>
+                            <span asp-validation-for="CustomerId" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="EmployeeId" class="form-label fw-semibold">Empleado Asignado</label>
+                            <select asp-for="EmployeeId" class="form-select" asp-items="ViewBag.EmployeeId">
+                                <option value="">-- Seleccionar Empleado --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="OrderDate" class="form-label fw-semibold">Fecha de Pedido</label>
+                            <input asp-for="OrderDate" type="date" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="RequiredDate" class="form-label fw-semibold">Fecha Requerida</label>
+                            <input asp-for="RequiredDate" type="date" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="ShippedDate" class="form-label fw-semibold">Fecha de Envío</label>
+                            <input asp-for="ShippedDate" type="date" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ShipVia" class="form-label fw-semibold">Transportista</label>
+                            <select asp-for="ShipVia" class="form-select" asp-items="ViewBag.ShipVia">
+                                <option value="">-- Seleccionar Transportista --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Freight" class="form-label fw-semibold">Costo de Flete</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input asp-for="Freight" type="number" step="0.01" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ShipName" class="form-label fw-semibold">Destinatario (Nombre Envío)</label>
+                            <input asp-for="ShipName" class="form-control" maxlength="40" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ShipAddress" class="form-label fw-semibold">Dirección de Envío</label>
+                            <input asp-for="ShipAddress" class="form-control" maxlength="60" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="ShipCity" class="form-label fw-semibold">Ciudad Envío</label>
+                            <input asp-for="ShipCity" class="form-control" maxlength="15" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="ShipCountry" class="form-label fw-semibold">País Envío</label>
+                            <input asp-for="ShipCountry" class="form-control" maxlength="15" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="ShipPostalCode" class="form-label fw-semibold">Cód. Postal Envío</label>
+                            <input asp-for="ShipPostalCode" class="form-control" maxlength="10" />
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between pt-4 mt-3 border-top">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Volver al listado
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-save me-1"></i>Guardar Orden
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

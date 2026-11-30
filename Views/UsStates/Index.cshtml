@@ -1,0 +1,67 @@
+@model IEnumerable<NorthwindIntegral.Models.UsState>
+@{
+    ViewData["Title"] = "Estados de EE.UU.";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <div>
+            <h4 class="card-title fw-bold text-warning-emphasis mb-0"><i class="bi bi-flag me-2"></i>Estados de EE.UU.</h4>
+            <small class="text-muted">Catálogo geográfico de estados federados norteamericanos</small>
+        </div>
+        <a asp-action="Create" class="btn btn-warning text-dark">
+            <i class="bi bi-plus-circle me-1"></i>Nuevo Estado
+        </a>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-3" style="width: 80px;">ID</th>
+                        <th>Nombre del Estado</th>
+                        <th style="width: 140px;">Abreviatura</th>
+                        <th>Región Estatal</th>
+                        <th class="text-end pe-3" style="width: 180px;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-3 fw-bold text-muted">@item.StateId</td>
+                                <td class="fw-semibold text-dark">@item.StateName</td>
+                                <td><span class="badge bg-secondary font-monospace">@item.StateAbbr</span></td>
+                                <td>@(item.StateRegion ?? "-")</td>
+                                <td class="text-end pe-3">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a asp-action="Details" asp-route-id="@item.StateId" class="btn btn-outline-info" title="Detalles">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@item.StateId" class="btn btn-outline-primary" title="Editar">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.StateId" class="btn btn-outline-danger" title="Eliminar">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">No se encontraron registros.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer bg-white py-2">
+        <partial name="_Pagination" />
+    </div>
+</div>

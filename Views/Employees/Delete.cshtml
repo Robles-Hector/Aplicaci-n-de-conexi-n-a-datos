@@ -1,0 +1,46 @@
+@model NorthwindIntegral.Models.Employee
+@{
+    ViewData["Title"] = "Eliminar Empleado";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-sm border-0 border-top border-danger border-4">
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-bold text-danger mb-0"><i class="bi bi-person-x me-2"></i>Confirmar Eliminación de Empleado</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">¿Está seguro de que desea eliminar al siguiente empleado?</p>
+                <div class="bg-light p-3 rounded mb-3">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-muted">ID:</dt>
+                        <dd class="col-sm-8 fw-bold">@Model.EmployeeId</dd>
+
+                        <dt class="col-sm-4 text-muted">Nombre:</dt>
+                        <dd class="col-sm-8 fw-bold">@Model.FirstName @Model.LastName</dd>
+
+                        <dt class="col-sm-4 text-muted">Cargo:</dt>
+                        <dd class="col-sm-8">@Model.Title</dd>
+
+                        <dt class="col-sm-4 text-muted">Supervisor:</dt>
+                        <dd class="col-sm-8">@(Model.ReportsToNavigation != null ? $"{Model.ReportsToNavigation.FirstName} {Model.ReportsToNavigation.LastName}" : "Ninguno")</dd>
+                    </dl>
+                </div>
+                <div class="alert alert-warning small mb-0">
+                    <i class="bi bi-info-circle me-1"></i> Si este empleado tiene órdenes registradas a su cargo o subordinados que reportan a él, PostgreSQL protegerá la integridad relacional impidiendo la eliminación.
+                </div>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between py-3">
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Cancelar
+                </a>
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="EmployeeId" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Confirmar Eliminación
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

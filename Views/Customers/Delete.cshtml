@@ -1,0 +1,46 @@
+@model NorthwindIntegral.Models.Customer
+@{
+    ViewData["Title"] = "Eliminar Cliente";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-sm border-0 border-top border-danger border-4">
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-bold text-danger mb-0"><i class="bi bi-person-x me-2"></i>Confirmar Eliminación de Cliente</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">¿Está seguro de que desea eliminar el siguiente cliente del sistema?</p>
+                <div class="bg-light p-3 rounded mb-3">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-muted">Código:</dt>
+                        <dd class="col-sm-8 fw-bold font-monospace">@Model.CustomerId</dd>
+
+                        <dt class="col-sm-4 text-muted">Compañía:</dt>
+                        <dd class="col-sm-8 fw-bold">@Model.CompanyName</dd>
+
+                        <dt class="col-sm-4 text-muted">Contacto:</dt>
+                        <dd class="col-sm-8">@Model.ContactName (@Model.ContactTitle)</dd>
+
+                        <dt class="col-sm-4 text-muted">Ubicación:</dt>
+                        <dd class="col-sm-8">@Model.City, @Model.Country</dd>
+                    </dl>
+                </div>
+                <div class="alert alert-warning small mb-0">
+                    <i class="bi bi-info-circle me-1"></i> Si este cliente posee órdenes de compra registradas, la base de datos impedirá la eliminación en cumplimiento de la clave foránea.
+                </div>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between py-3">
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Cancelar
+                </a>
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="CustomerId" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Confirmar Eliminación
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

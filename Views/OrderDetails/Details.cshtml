@@ -1,0 +1,49 @@
+@model NorthwindIntegral.Models.OrderDetail
+@{
+    ViewData["Title"] = "Detalles de Facturación";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold text-info mb-0"><i class="bi bi-receipt-cutoff me-2"></i>Detalle de Factura</h5>
+                <span class="badge bg-secondary font-monospace">Orden #@Model.OrderId</span>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted">Cliente:</dt>
+                    <dd class="col-sm-8 fw-bold">@(Model.Order?.Customer?.CompanyName ?? "Consumidor")</dd>
+
+                    <dt class="col-sm-4 text-muted">Producto:</dt>
+                    <dd class="col-sm-8 text-primary fw-semibold">@(Model.Product?.ProductName ?? Model.ProductId.ToString())</dd>
+
+                    <dt class="col-sm-4 text-muted">Precio Unitario:</dt>
+                    <dd class="col-sm-8">$@Model.UnitPrice.ToString("N2")</dd>
+
+                    <dt class="col-sm-4 text-muted">Cantidad:</dt>
+                    <dd class="col-sm-8"><span class="badge bg-light text-dark border">@Model.Quantity unidades</span></dd>
+
+                    <dt class="col-sm-4 text-muted">Descuento:</dt>
+                    <dd class="col-sm-8">@(Model.Discount > 0 ? (Model.Discount * 100).ToString("N0") + "%" : "0%")</dd>
+
+                    <dt class="col-sm-4 text-muted">Subtotal:</dt>
+                    <dd class="col-sm-8 fs-5 fw-bold text-success">
+                        @{
+                            decimal subtotal = Model.UnitPrice * Model.Quantity * (1 - Model.Discount);
+                        }
+                        $@subtotal.ToString("N2")
+                    </dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between py-3">
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Volver
+                </a>
+                <a asp-action="Edit" asp-route-orderId="@Model.OrderId" asp-route-productId="@Model.ProductId" class="btn btn-primary">
+                    <i class="bi bi-pencil me-1"></i>Editar
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,72 @@
+@model IEnumerable<NorthwindIntegral.Models.EmployeeTerritory>
+@{
+    ViewData["Title"] = "Territorios de Empleados";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <div>
+            <h4 class="card-title fw-bold text-danger mb-0"><i class="bi bi-geo-alt me-2"></i>Territorios de Empleados</h4>
+            <small class="text-muted">Tabla intermedia: Asignación de territorios a la fuerza de ventas</small>
+        </div>
+        <a asp-action="Create" class="btn btn-danger">
+            <i class="bi bi-plus-circle me-1"></i>Asignar Territorio
+        </a>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-3">ID Empleado</th>
+                        <th>Empleado</th>
+                        <th>Código Territorio</th>
+                        <th>Descripción Territorio</th>
+                        <th>Región</th>
+                        <th class="text-end pe-3" style="width: 140px;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-3 fw-bold text-muted">@item.EmployeeId</td>
+                                <td class="fw-semibold text-dark">
+                                    @(item.Employee != null ? $"{item.Employee.FirstName} {item.Employee.LastName}" : "-")
+                                </td>
+                                <td><span class="badge bg-secondary font-monospace">@item.TerritoryId</span></td>
+                                <td>@(item.Territory?.TerritoryDescription ?? "-")</td>
+                                <td>
+                                    <span class="badge bg-info-subtle text-info border">
+                                        @(item.Territory?.Region?.RegionDescription ?? "-")
+                                    </span>
+                                </td>
+                                <td class="text-end pe-3">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a asp-action="Details" asp-route-employeeId="@item.EmployeeId" asp-route-territoryId="@item.TerritoryId" class="btn btn-outline-info" title="Detalles">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-employeeId="@item.EmployeeId" asp-route-territoryId="@item.TerritoryId" class="btn btn-outline-danger" title="Eliminar Asignación">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">No se encontraron registros.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer bg-white py-2">
+        <partial name="_Pagination" />
+    </div>
+</div>
