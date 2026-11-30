@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Northwind Integral</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        :root {
+            --bs-primary-rgb: 13, 110, 253;
+            --espe-green: #006837;
+        }
+        .navbar-custom {
+            background: linear-gradient(135deg, #0f2b1d 0%, #004d26 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        .navbar-custom .navbar-brand,
+        .navbar-custom .nav-link {
+            color: #f8f9fa !important;
+            font-weight: 500;
+        }
+        .navbar-custom .nav-link:hover {
+            color: #74d99f !important;
+        }
+        .navbar-custom .dropdown-menu {
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        }
+        .card-stat {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border-radius: 12px;
+            border: none;
+        }
+        .card-stat:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        .table-responsive {
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .btn-action {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-2">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-compass fs-3 text-warning me-2"></i>
+                    <div>
+                        <span class="fw-bold tracking-wide">Northwind</span>
+                        <span class="badge bg-warning text-dark ms-1 font-monospace small">Integral</span>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-speedometer2 me-1"></i>Dashboard
+                            </a>
+                        </li>
+
+                        <!-- Grupo Catálogo -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="catalogDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-box-seam me-1"></i>Catálogo
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="catalogDropdown">
+                                <li><a class="dropdown-item" asp-controller="Products" asp-action="Index"><i class="bi bi-boxes me-2 text-primary"></i>Productos</a></li>
+                                <li><a class="dropdown-item" asp-controller="Categories" asp-action="Index"><i class="bi bi-tags me-2 text-success"></i>Categorías</a></li>
+                                <li><a class="dropdown-item" asp-controller="Suppliers" asp-action="Index"><i class="bi bi-truck me-2 text-info"></i>Proveedores</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- Grupo Ventas -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="salesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-cart3 me-1"></i>Ventas
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="salesDropdown">
+                                <li><a class="dropdown-item" asp-controller="Customers" asp-action="Index"><i class="bi bi-people me-2 text-primary"></i>Clientes</a></li>
+                                <li><a class="dropdown-item" asp-controller="Orders" asp-action="Index"><i class="bi bi-receipt me-2 text-success"></i>Órdenes</a></li>
+                                <li><a class="dropdown-item" asp-controller="OrderDetails" asp-action="Index"><i class="bi bi-list-check me-2 text-warning"></i>Detalles de Órdenes</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" asp-controller="Shippers" asp-action="Index"><i class="bi bi-send me-2 text-secondary"></i>Transportistas</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- Grupo Organización -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="orgDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-badge me-1"></i>Organización
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="orgDropdown">
+                                <li><a class="dropdown-item" asp-controller="Employees" asp-action="Index"><i class="bi bi-person-workspace me-2 text-primary"></i>Empleados</a></li>
+                                <li><a class="dropdown-item" asp-controller="EmployeeTerritories" asp-action="Index"><i class="bi bi-geo-alt me-2 text-danger"></i>Territorios de Empleados</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- Grupo Ubicaciones / Geografía -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="geoDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-map me-1"></i>Geografía
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="geoDropdown">
+                                <li><a class="dropdown-item" asp-controller="Territories" asp-action="Index"><i class="bi bi-pin-map me-2 text-primary"></i>Territorios</a></li>
+                                <li><a class="dropdown-item" asp-controller="Regions" asp-action="Index"><i class="bi bi-globe-americas me-2 text-success"></i>Regiones</a></li>
+                                <li><a class="dropdown-item" asp-controller="UsStates" asp-action="Index"><i class="bi bi-flag me-2 text-danger"></i>Estados EE.UU.</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <span class="navbar-text small text-white-50 d-none d-md-inline">
+                        <i class="bi bi-database-check text-success me-1"></i>PostgreSQL Northwind
+                    </span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid px-4 py-4 flex-grow-1">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>@TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer mt-auto py-3 bg-white border-top text-muted">
+        <div class="container-fluid px-4 d-flex flex-column flex-md-row justify-content-between align-items-center small">
+            <div>
+                <strong>Northwind Integral</strong> &copy; 2026 - Universidad de las Fuerzas Armadas ESPE
+            </div>
+            <div class="mt-2 mt-md-0">
+                <span class="badge bg-secondary me-1">ASP.NET Core MVC</span>
+                <span class="badge bg-secondary me-1">EF Core 10</span>
+                <span class="badge bg-secondary">PostgreSQL</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

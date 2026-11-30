@@ -1,0 +1,251 @@
+﻿@{
+    ViewData["Title"] = "Dashboard Principal";
+}
+
+<div class="mb-4 pb-2 border-bottom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div>
+        <h2 class="fw-bold text-dark mb-1"><i class="bi bi-speedometer2 text-success me-2"></i>Dashboard Northwind</h2>
+        <p class="text-muted mb-0">Sistema Integral de Gestión Comercial con ASP.NET Core MVC, EF Core y PostgreSQL</p>
+    </div>
+    <div>
+        <span class="badge bg-success-subtle text-success border border-success px-3 py-2 fs-6">
+            <i class="bi bi-hdd-network me-1"></i>Base de Datos Activa (12 Tablas)
+        </span>
+    </div>
+</div>
+
+<!-- Sección 1: Catálogo y Productos -->
+<div class="mb-4">
+    <h5 class="fw-bold text-secondary text-uppercase small tracking-wide mb-3">
+        <i class="bi bi-box-seam me-2"></i>Módulos de Catálogo e Inventario
+    </h5>
+    <div class="row g-3">
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card card-stat shadow-sm border-start border-primary border-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small fw-semibold text-uppercase">Productos</div>
+                        <h2 class="fw-bold text-primary mb-0 mt-1">@ViewBag.TotalProducts</h2>
+                        <a asp-controller="Products" asp-action="Index" class="stretched-link text-decoration-none small text-primary fw-medium mt-2 d-inline-block">
+                            Ver listado <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="bg-primary-subtle text-primary p-3 rounded-circle fs-3">
+                        <i class="bi bi-boxes"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card card-stat shadow-sm border-start border-success border-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small fw-semibold text-uppercase">Categorías</div>
+                        <h2 class="fw-bold text-success mb-0 mt-1">@ViewBag.TotalCategories</h2>
+                        <a asp-controller="Categories" asp-action="Index" class="stretched-link text-decoration-none small text-success fw-medium mt-2 d-inline-block">
+                            Ver listado <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="bg-success-subtle text-success p-3 rounded-circle fs-3">
+                        <i class="bi bi-tags"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card card-stat shadow-sm border-start border-info border-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small fw-semibold text-uppercase">Proveedores</div>
+                        <h2 class="fw-bold text-info mb-0 mt-1">@ViewBag.TotalSuppliers</h2>
+                        <a asp-controller="Suppliers" asp-action="Index" class="stretched-link text-decoration-none small text-info fw-medium mt-2 d-inline-block">
+                            Ver listado <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="bg-info-subtle text-info p-3 rounded-circle fs-3">
+                        <i class="bi bi-truck"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sección 2: Ventas y Pedidos -->
+<div class="mb-4">
+    <h5 class="fw-bold text-secondary text-uppercase small tracking-wide mb-3">
+        <i class="bi bi-cart3 me-2"></i>Módulos de Clientes y Ventas
+    </h5>
+    <div class="row g-3">
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card card-stat shadow-sm border-start border-warning border-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small fw-semibold text-uppercase">Clientes</div>
+                        <h2 class="fw-bold text-dark mb-0 mt-1">@ViewBag.TotalCustomers</h2>
+                        <a asp-controller="Customers" asp-action="Index" class="stretched-link text-decoration-none small text-warning fw-medium mt-2 d-inline-block">
+                            Ver listado <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="bg-warning-subtle text-warning p-3 rounded-circle fs-3">
+                        <i class="bi bi-people"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card card-stat shadow-sm border-start border-danger border-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small fw-semibold text-uppercase">Órdenes</div>
+                        <h2 class="fw-bold text-danger mb-0 mt-1">@ViewBag.TotalOrders</h2>
+                        <a asp-controller="Orders" asp-action="Index" class="stretched-link text-decoration-none small text-danger fw-medium mt-2 d-inline-block">
+                            Ver listado <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="bg-danger-subtle text-danger p-3 rounded-circle fs-3">
+                        <i class="bi bi-receipt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card card-stat shadow-sm border-start border-primary border-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small fw-semibold text-uppercase">Detalle Órdenes</div>
+                        <h2 class="fw-bold text-primary mb-0 mt-1">@ViewBag.TotalOrderDetails</h2>
+                        <a asp-controller="OrderDetails" asp-action="Index" class="stretched-link text-decoration-none small text-primary fw-medium mt-2 d-inline-block">
+                            Ver listado <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="bg-primary-subtle text-primary p-3 rounded-circle fs-3">
+                        <i class="bi bi-list-check"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card card-stat shadow-sm border-start border-secondary border-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small fw-semibold text-uppercase">Transportistas</div>
+                        <h2 class="fw-bold text-secondary mb-0 mt-1">@ViewBag.TotalShippers</h2>
+                        <a asp-controller="Shippers" asp-action="Index" class="stretched-link text-decoration-none small text-secondary fw-medium mt-2 d-inline-block">
+                            Ver listado <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="bg-secondary-subtle text-secondary p-3 rounded-circle fs-3">
+                        <i class="bi bi-send"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sección 3: Personal y Organización -->
+<div class="mb-4">
+    <h5 class="fw-bold text-secondary text-uppercase small tracking-wide mb-3">
+        <i class="bi bi-person-badge me-2"></i>Módulos de Personal y Organización
+    </h5>
+    <div class="row g-3">
+        <div class="col-12 col-sm-6 col-lg-6">
+            <div class="card card-stat shadow-sm border-start border-success border-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small fw-semibold text-uppercase">Empleados</div>
+                        <h2 class="fw-bold text-success mb-0 mt-1">@ViewBag.TotalEmployees</h2>
+                        <a asp-controller="Employees" asp-action="Index" class="stretched-link text-decoration-none small text-success fw-medium mt-2 d-inline-block">
+                            Ver listado <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="bg-success-subtle text-success p-3 rounded-circle fs-3">
+                        <i class="bi bi-person-workspace"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-6">
+            <div class="card card-stat shadow-sm border-start border-danger border-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small fw-semibold text-uppercase">Territorios Asignados a Empleados</div>
+                        <h2 class="fw-bold text-danger mb-0 mt-1">@ViewBag.TotalEmployeeTerritories</h2>
+                        <a asp-controller="EmployeeTerritories" asp-action="Index" class="stretched-link text-decoration-none small text-danger fw-medium mt-2 d-inline-block">
+                            Ver listado <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="bg-danger-subtle text-danger p-3 rounded-circle fs-3">
+                        <i class="bi bi-geo-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sección 4: Geografía y Ubicaciones -->
+<div class="mb-4">
+    <h5 class="fw-bold text-secondary text-uppercase small tracking-wide mb-3">
+        <i class="bi bi-globe-americas me-2"></i>Módulos de Ubicaciones Geográficas
+    </h5>
+    <div class="row g-3">
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card card-stat shadow-sm border-start border-primary border-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small fw-semibold text-uppercase">Territorios</div>
+                        <h2 class="fw-bold text-primary mb-0 mt-1">@ViewBag.TotalTerritories</h2>
+                        <a asp-controller="Territories" asp-action="Index" class="stretched-link text-decoration-none small text-primary fw-medium mt-2 d-inline-block">
+                            Ver listado <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="bg-primary-subtle text-primary p-3 rounded-circle fs-3">
+                        <i class="bi bi-pin-map"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card card-stat shadow-sm border-start border-info border-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small fw-semibold text-uppercase">Regiones</div>
+                        <h2 class="fw-bold text-info mb-0 mt-1">@ViewBag.TotalRegions</h2>
+                        <a asp-controller="Regions" asp-action="Index" class="stretched-link text-decoration-none small text-info fw-medium mt-2 d-inline-block">
+                            Ver listado <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="bg-info-subtle text-info p-3 rounded-circle fs-3">
+                        <i class="bi bi-globe"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card card-stat shadow-sm border-start border-warning border-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small fw-semibold text-uppercase">Estados de EE.UU.</div>
+                        <h2 class="fw-bold text-warning mb-0 mt-1">@ViewBag.TotalUsStates</h2>
+                        <a asp-controller="UsStates" asp-action="Index" class="stretched-link text-decoration-none small text-warning fw-medium mt-2 d-inline-block">
+                            Ver listado <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="bg-warning-subtle text-warning p-3 rounded-circle fs-3">
+                        <i class="bi bi-flag"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

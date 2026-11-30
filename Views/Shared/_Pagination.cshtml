@@ -1,0 +1,62 @@
+@{
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+    int totalRecords = ViewBag.TotalRecords ?? 0;
+    bool hasPrevious = ViewBag.HasPreviousPage ?? (currentPage > 1);
+    bool hasNext = ViewBag.HasNextPage ?? (currentPage < totalPages);
+}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-4 pt-2 border-top gap-3">
+    <div class="text-muted small">
+        <span class="badge bg-light text-dark border px-2 py-1">
+            <i class="bi bi-layers me-1"></i>Mostrando página <strong>@currentPage</strong> de <strong>@totalPages</strong>
+        </span>
+        <span class="ms-2">Total: <strong>@totalRecords</strong> registros</span>
+    </div>
+
+    @if (totalPages > 1)
+    {
+        <nav aria-label="Navegación de páginas">
+            <ul class="pagination pagination-sm mb-0">
+                <li class="page-item @(!hasPrevious ? "disabled" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@(currentPage - 1)">
+                        <i class="bi bi-chevron-left me-1"></i>Anterior
+                    </a>
+                </li>
+
+                @{
+                    int startPage = Math.Max(1, currentPage - 2);
+                    int endPage = Math.Min(totalPages, currentPage + 2);
+                    if (startPage > 1)
+                    {
+                        <li class="page-item"><a class="page-link" asp-action="Index" asp-route-page="1">1</a></li>
+                        if (startPage > 2)
+                        {
+                            <li class="page-item disabled"><span class="page-link">...</span></li>
+                        }
+                    }
+                    for (int i = startPage; i <= endPage; i++)
+                    {
+                        <li class="page-item @(i == currentPage ? "active" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-page="@i">@i</a>
+                        </li>
+                    }
+                    if (endPage < totalPages)
+                    {
+                        if (endPage < totalPages - 1)
+                        {
+                            <li class="page-item disabled"><span class="page-link">...</span></li>
+                        }
+                        <li class="page-item"><a class="page-link" asp-action="Index" asp-route-page="@totalPages">@totalPages</a></li>
+                    }
+                }
+
+                <li class="page-item @(!hasNext ? "disabled" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@(currentPage + 1)">
+                        Siguiente<i class="bi bi-chevron-right ms-1"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    }
+</div>
